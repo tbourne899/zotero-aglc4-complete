@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "AGLC4 spans",
-  "version": "1.4",
+  "version": "1.5",
   "description": "For the AGLC4 Complete style. Shortens pinpoint spans, puts a judge typed in Suffix before the short title, and sorts the bibliography and adds its headings (AGLC4 rr 1.1.7, 1.10.1, 1.13, 1.4.4).",
   "author": "Trent Morrison-Francis",
   "applications": {

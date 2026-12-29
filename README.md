@@ -22,6 +22,8 @@ It changes what is printed in documents that use AGLC4 Complete. It never change
 | What you do | What prints | Rule |
 |---|---|---|
 | Type the page span `42-49` | 42–9 | 1.1.7 |
+| Choose Section for a regulation, a court rule or a Bill | reg 5, r 5 or cl 5 | 3.2, 3.4 |
+| Type a list or span with brackets or decimals, such as `92(1), (4)` | ss 92(1), (4) | 3.1.5 |
 | Type the page `42` and the suffix `(Brennan J)` for a case | 42 (Brennan J), before the short title | 1.4.4, 2.4.1 |
 | Insert a bibliography | Headings A to E, lettered in order with empty sections left out | 1.13 |
 | Cite titles that start with "The" | Sorted by the next word | 1.13 |
@@ -49,7 +51,16 @@ Zotero has no item type for some legal sources, so the style borrows types that 
 
 ## Pinpoint labels
 
-Word's label list has no entry for some pinpoints, so these are borrowed too.
+With the plugin, choose **Section** for Acts, regulations, rules and Bills. The plugin reads the item type and the title to choose the abbreviation:
+
+- A Bill prints cl. An explanatory memorandum saved as a Bill prints s.
+- A title that ends in Regulation or Regulations prints reg.
+- A title that ends in Rule or Rules prints r.
+- Anything else prints s, including laws with no jurisdiction and Canadian laws. United States laws keep their own form.
+
+To override it, choose **Page** and type the whole pinpoint, such as `reg 5`.
+
+Word's label list has no entry for some pinpoints, so these labels are borrowed. They also work without the plugin.
 
 | To print | Choose this label |
 |---|---|

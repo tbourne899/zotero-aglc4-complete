@@ -1,4 +1,4 @@
-// AGLC4 spans, for the AGLC4 Complete style only. Shortens pinpoint spans, places judges, and sorts and heads the bibliography.
+// AGLC4 spans, for the AGLC4 Complete style only. Formats pinpoints, places judges, and sorts and heads the bibliography.
 // It changes what is printed, never what is stored in Zotero or in the Word document.
 var STYLE_ID = "http://local.styles/aglc4-complete";
 var original = null, patched = null, seen = new WeakSet();
@@ -26,6 +26,8 @@ function rewrite(typed, label) {
     return shorten(typed.slice(0, at)).replace(/-/g, "\u2013") + typed.slice(at);
   }
   // Bracketed paragraphs are never shortened (r 1.1.7). The label is the same for "para 3", so those print as typed.
+  // A span of decimals, such as 7.111-7.115, only needs its dash.
+  if (label === "paragraph" && /^[\d., -]*\d\.\d[\d., -]*$/.test(typed)) return typed.replace(/-/g, "\u2013");
   if (["paragraph", "timestamp", "line"].includes(label) || !WHOLE.test(typed)) return typed;
   return shorten(typed).replace(/-/g, "\u2013");
 }
@@ -51,6 +53,53 @@ function moveJudge(Item, item) {
   return { locator: pinpoint + " " + m[1], label: "page", suffix: item.suffix.slice(m[0].length) };
 }
 
+// ---- Pinpoints to legislation (rr 3.1.4, 3.1.5, 3.2, 3.4) ----
+const ABBR = { section: ["s", "ss"], canon: ["reg", "regs"], equation: ["cl", "cls"], rule: ["r", "rr"], verse: ["ss", "ss"], folio: ["sch", "schs"],
+  scene: ["div", "divs"], opus: ["ord", "ords"], issue: ["item", "items"], part: ["pt", "pts"], chapter: ["ch", "chs"], article: ["art", "arts"], "article-locator": ["art", "arts"], paragraph: ["para", "paras"] };
+const LAWS = ["bill", "legislation", "map", "regulation", "standard", "treaty"];
+
+// Which label Section stands for. The last telling word in the title decides, ignoring anything in brackets.
+const REGULATIONS = /^Regulations?\s*\u2014|^Regulations (?!of )[a-z]/, RULES = /^Rules?\s*\u2014|^Rules (?!of )[a-z]/; // Regulation\u2014Mining Act 1973
+const TELLING = /\b(?:Acts?|Codes?|Laws?|Constitution|Ordinances?|Charter|Instrument|Determination|Declaration|Order|Notice|Certificate|Principles|Proclamation|Direction|Regulations?|Rules?)\b/g;
+function sectionLabel(Item) {
+  let title = String(Item.title || "").replace(/<[^>]*>/g, ""), was;
+  do { was = title; title = title.replace(/\([^()]*\)/g, " "); } while (title !== was);
+  title = title.trim();
+  if (Item.type === "bill") return /\b(Explanatory|Impact Statement|Statement of Compatibility)\b/i.test(title) ? "section" : "equation";
+  // Canadian regulations use s (r 15.4). They have no jurisdiction in brackets, so nothing is assumed without one.
+  const place = Item.type === "legislation" ? Item["container-title"] : Item["publisher-place"];
+  if (!["legislation", "map", "regulation"].includes(Item.type) || !place || /^Can/i.test(place)) return "section";
+  if (REGULATIONS.test(title)) return "canon";
+  if (RULES.test(title)) return "rule";
+  // In "Migration Regulations 1994 - Specification of ...", the part after the dash is the instrument.
+  const pieces = title.split(/\s+[-\u2013\u2014]\s+/);
+  while (pieces.length > 1 && /^(Erratum|Corrections?|Corrigendum|Amendments?)\b[^a-z]*$/i.test(pieces[pieces.length - 1])) pieces.pop();
+  const last = (pieces[pieces.length - 1].match(TELLING) || []).pop() || "";
+  return /^Reg/.test(last) ? "canon" : /^Rule/.test(last) ? "rule" : "section";
+}
+
+// Returns the pinpoint as it should print, with its abbreviation, or null to leave it to the style.
+function lawPinpoint(Item, item) {
+  if (!Item || !item || !LAWS.includes(Item.type) || typeof item.locator !== "string" || !ABBR[item.label]) return null;
+  if (Item.jurisdiction || Item.volume || Item["chapter-number"]) return null; // United States and similar forms
+  const typed = item.locator.trim();
+  if (!typed) return null;
+  // Everything from the first space and bracket, such as (definition of ...), is left as typed.
+  const gap = /[^\s,]\s+\(/.exec(typed), at = gap ? gap.index + 1 : -1, core = at < 0 ? typed : typed.slice(0, at), tail = at < 0 ? "" : typed.slice(at);
+  const label = item.label === "section" ? sectionLabel(Item) : item.label;
+  const word = /(^|[\s,])[a-z]+(?:-[a-z]+)*\s/.exec(core + " "); // an abbreviation typed inside the pinpoint, such as sch 1
+  const lead = (word ? core.slice(0, word.index) : core).replace(/[\s,]+$/, "");
+  const parts = core.split(/\s*,\s*/).map(part => {
+    if (/^\d+\s*[-\u2013]\s*\d+$/.test(part) && label !== "paragraph") part = shorten(part);
+    return part.replace(/\\-/g, "\u0000").replace(/\s*[-\u2013]\s*(?=[\dA-Z(])/g, "\u2013").replace(/\u0000/g, "-");
+  });
+  const text = parts.join(", ") + tail;
+  if (word && !lead) return text; // the abbreviation is already typed
+  const many = /,|\u2013|[^\\]-/.test(lead);
+  return ABBR[label][many ? 1 : 0] + " " + text;
+}
+const movePinpoint = (Item, item) => { const text = lawPinpoint(Item, item); return text && { locator: text, label: "page" }; };
+
 function patchCluster(CSL) {
   originalCluster = CSL.getCitationCluster;
   patchedCluster = function (list) {
@@ -58,7 +107,7 @@ function patchCluster(CSL) {
     if (patchedCluster && seen.has(this)) {
       for (const pair of list || []) {
         try {
-          const next = moveJudge(pair[0], pair[1]);
+          const next = moveJudge(pair[0], pair[1]) || movePinpoint(pair[0], pair[1]);
           if (next) { undo.push([pair[1], { ...pair[1] }, next]); Object.assign(pair[1], next); }
         } catch (e) {}
       }
