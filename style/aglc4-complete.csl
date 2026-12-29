@@ -1,0 +1,1950 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" demote-non-dropping-particle="never" default-locale="en-GB" delimiter-precedes-last="never" initialize="false" initialize-with="">
+  <info>
+    <title>AGLC4 Complete (Australian Guide to Legal Citation, 4th edition, all rules)</title>
+    <title-short>AGLC4 Complete</title-short>
+    <id>http://local.styles/aglc4-complete</id>
+    <link href="http://local.styles/aglc4-complete" rel="self"/>
+    <link href="http://www.zotero.org/styles/australian-guide-to-legal-citation" rel="template"/>
+    <link href="https://law.unimelb.edu.au/mulr/aglc/about" rel="documentation"/>
+    <author>
+      <name>Trent Morrison-Francis</name>
+    </author>
+    <category citation-format="note"/>
+    <category field="law"/>
+    <summary>AGLC4 chapters 1 to 26. Delegated legislation uses the Map type, treaties use Standard, UN and WTO documents use Dataset, looseleafs and "at date" documents use Software.</summary>
+    <updated>2026-12-29T10:23:22+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale>
+    <terms>
+      <!-- Pinpoint abbreviations: rr 1.1.6, 3.1.4, 3.4, 6.4, 8.7 and appendix C -->
+      <term name="edition" form="short">ed</term>
+      <term name="section" form="short"><single>s</single><multiple>ss</multiple></term>
+      <term name="section" form="symbol"><single>§</single><multiple>§§</multiple></term>
+      <term name="chapter" form="short"><single>ch</single><multiple>chs</multiple></term>
+      <term name="part" form="short"><single>pt</single><multiple>pts</multiple></term>
+      <term name="paragraph" form="symbol"><single>[%s]</single><multiple>[%s]</multiple></term>
+      <term name="paragraph" form="short"><single>para</single><multiple>paras</multiple></term>
+      <term name="article-locator" form="short"><single>art</single><multiple>arts</multiple></term>
+      <term name="appendix" form="short"><single>app</single><multiple>apps</multiple></term>
+      <term name="rule" form="short"><single>r</single><multiple>rr</multiple></term>
+      <term name="note" form="short"><single>n</single><multiple>nn</multiple></term>
+      <term name="book" form="short"><single>bk</single><multiple>bks</multiple></term>
+      <term name="volume" form="short"><single>vol</single><multiple>vols</multiple></term>
+      <term name="column" form="short"><single>col</single><multiple>cols</multiple></term>
+      <term name="figure" form="short"><single>fig</single><multiple>figs</multiple></term>
+      <term name="title-locator" form="short"><single>tit</single><multiple>tits</multiple></term>
+      <!-- Zotero has no label for these, so an unused label is borrowed for each -->
+      <term name="verse" form="short"><single>ss</single><multiple>ss</multiple></term>
+      <term name="canon" form="short"><single>reg</single><multiple>regs</multiple></term>
+      <term name="equation" form="short"><single>cl</single><multiple>cls</multiple></term>
+      <term name="issue" form="short"><single>item</single><multiple>items</multiple></term>
+      <term name="folio" form="short"><single>sch</single><multiple>schs</multiple></term>
+      <term name="opus" form="short"><single>ord</single><multiple>ords</multiple></term>
+      <term name="scene" form="short"><single>div</single><multiple>divs</multiple></term>
+      <term name="editor" form="short"><single>ed</single><multiple>eds</multiple></term>
+      <term name="translator" form="short"><single>tr</single><multiple>tr</multiple></term>
+      <term name="editor" form="verb-short">ed</term>
+      <term name="translator" form="verb-short">tr</term>
+      <term name="editortranslator" form="verb-short">ed and tr</term>
+      <term name="page-range-delimiter">–</term>
+      <term name="et-al">et al</term>
+      <!-- Superscript ordinals: r 1.10.1 -->
+      <term name="ordinal">ᵗʰ</term>
+      <term name="ordinal-01">ˢᵗ</term>
+      <term name="ordinal-02">ⁿᵈ</term>
+      <term name="ordinal-03">ʳᵈ</term>
+      <term name="ordinal-11">ᵗʰ</term>
+      <term name="ordinal-12">ᵗʰ</term>
+      <term name="ordinal-13">ᵗʰ</term>
+    </terms>
+  </locale>
+
+  <!-- ===== Shared pieces ===== -->
+  <macro name="date-full">
+    <date variable="issued"><date-part name="day" suffix=" "/><date-part name="month" suffix=" "/><date-part name="year"/></date>
+  </macro>
+  <macro name="date-year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="date-accessed">
+    <date variable="accessed"><date-part name="day" suffix=" "/><date-part name="month" suffix=" "/><date-part name="year"/></date>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- (Report No 94 ...): r 7.1.1. A number with no type prints alone, eg (TR 2005/1 ...): r 3.9.2 -->
+  <macro name="genre-number">
+    <choose>
+      <if variable="genre number" match="all">
+        <group delimiter=" No ">
+          <text variable="genre"/>
+          <text variable="number"/>
+        </group>
+      </if>
+      <else>
+        <text variable="genre"/>
+        <text variable="number"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ===== Titles ===== -->
+  <macro name="title-main">
+    <choose>
+      <if type="bill">
+        <text variable="title"/>
+      </if>
+      <else-if type="article article-journal article-magazine article-newspaper chapter document entry-dictionary entry-encyclopedia paper-conference post post-weblog speech thesis webpage" match="any">
+        <text variable="title" quotes="true"/>
+      </else-if>
+      <else-if type="broadcast">
+        <!-- r 7.14.3: an episode is quoted, a whole series is in italics -->
+        <choose>
+          <if variable="container-title collection-title" match="any">
+            <text variable="title" quotes="true"/>
+          </if>
+          <else>
+            <text variable="title" font-style="italic"/>
+          </else>
+        </choose>
+      </else-if>
+      <else>
+        <text variable="title" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="title-original">
+    <choose>
+      <if type="bill">
+        <text variable="original-title"/>
+      </if>
+      <else-if type="article article-journal article-magazine article-newspaper chapter document paper-conference post post-weblog speech thesis webpage" match="any">
+        <text variable="original-title" quotes="true"/>
+      </else-if>
+      <else>
+        <text variable="original-title" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- r 26.1.1: Original Title [Translated Title]. With an original date it is a translated work (r 6.7), handled after the pinpoint -->
+  <macro name="title">
+    <choose>
+      <if variable="original-date">
+        <text macro="title-main"/>
+      </if>
+      <else-if variable="volume-title">
+        <!-- r 16.1: a title in Chinese keeps its own marks, with no italics or quotation marks -->
+        <group delimiter=" ">
+          <text variable="volume-title"/>
+          <text variable="title" prefix="[" suffix="]"/>
+        </group>
+      </else-if>
+      <else-if variable="original-title">
+        <group delimiter=" ">
+          <text macro="title-original"/>
+          <text variable="title" prefix="[" suffix="]"/>
+        </group>
+      </else-if>
+      <else>
+        <text macro="title-main"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- r 1.4.4: the short title, styled the way the title is -->
+  <macro name="short-title">
+    <choose>
+      <if type="bill">
+        <text variable="title" form="short"/>
+      </if>
+      <else-if type="article article-journal article-magazine article-newspaper chapter document entry-dictionary entry-encyclopedia paper-conference post post-weblog speech thesis webpage" match="any">
+        <text variable="title" form="short" quotes="true"/>
+      </else-if>
+      <else-if type="broadcast">
+        <choose>
+          <if variable="container-title collection-title" match="any">
+            <text variable="title" form="short" quotes="true"/>
+          </if>
+          <else>
+            <text variable="title" form="short" font-style="italic"/>
+          </else>
+        </choose>
+      </else-if>
+      <else>
+        <text variable="title" form="short" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="short-title-flag">
+    <!-- Zotero fills Short Title for any title with a colon. Later references to an author's work use the surname (r 1.4.1),
+         so the short title is only introduced where it will be used -->
+    <choose>
+      <if variable="title-short">
+        <choose>
+          <if type="bill entry-dictionary entry-encyclopedia" match="any">
+            <text variable="title" form="short" quotes="true" prefix="(" suffix=")"/>
+          </if>
+          <else-if type="broadcast">
+            <!-- an episode is quoted, a series is italic: r 7.14 -->
+            <choose>
+              <if variable="container-title collection-title" match="any">
+                <text variable="title" form="short" quotes="true" prefix="(" suffix=")"/>
+              </if>
+              <else>
+                <text macro="short-title-flag-italic"/>
+              </else>
+            </choose>
+          </else-if>
+          <else-if type="dataset hearing interview legal_case legislation manuscript map motion_picture patent personal_communication regulation report software standard treaty" match="any">
+            <text macro="short-title-flag-italic"/>
+          </else-if>
+          <else-if disambiguate="true">
+            <text macro="short-title-flag-author"/>
+          </else-if>
+          <else-if variable="author editor translator" match="none">
+            <text macro="short-title-flag-author"/>
+          </else-if>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+  <macro name="short-title-flag-italic">
+    <group prefix="(" suffix=")">
+      <text variable="title-short" quotes="true" font-style="italic"/>
+    </group>
+  </macro>
+  <macro name="short-title-flag-author">
+    <choose>
+      <if type="article article-journal article-magazine article-newspaper chapter document paper-conference post post-weblog speech thesis webpage" match="any">
+        <text variable="title" form="short" quotes="true" prefix="(" suffix=")"/>
+      </if>
+      <else>
+        <text macro="short-title-flag-italic"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ===== Lead author: r 4.1 ===== -->
+  <macro name="lead">
+    <choose>
+      <if type="bill interview legal_case legislation patent personal_communication regulation" match="any"/>
+      <else-if type="dataset">
+        <!-- Panel Report, Appellate Body Report: r 13.1.3 -->
+        <group delimiter=", ">
+          <choose>
+            <if variable="genre number version container-title" match="any">
+              <text variable="publisher"/>
+            </if>
+          </choose>
+          <names variable="author"><name and="text"/></names>
+        </group>
+      </else-if>
+      <else-if type="entry-dictionary"/>
+      <else-if type="hearing">
+        <names variable="contributor"><name and="text"/></names>
+      </else-if>
+      <else-if type="software entry-encyclopedia" match="any">
+        <group delimiter=", ">
+          <names variable="author"><name and="text"/></names>
+          <choose>
+            <if type="software" variable="author medium" match="all"/>
+            <else>
+              <text variable="publisher"/>
+            </else>
+          </choose>
+        </group>
+      </else-if>
+      <else-if type="report">
+        <names variable="author">
+          <name and="text"/>
+          <label form="short" prefix=" (" suffix=")"/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="publisher"/>
+          </substitute>
+        </names>
+      </else-if>
+      <else-if type="motion_picture broadcast" match="any"/>
+      <else>
+        <names variable="author">
+          <name and="text"/>
+          <label form="short" prefix=" (" suffix=")"/>
+          <substitute>
+            <names variable="editor"/>
+            <names variable="translator"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <macro name="lead-bibliography">
+    <choose>
+      <if type="bill interview legal_case legislation patent personal_communication regulation" match="any"/>
+      <else-if type="dataset">
+        <group delimiter=", ">
+          <choose>
+            <if variable="genre number version container-title" match="any">
+              <text variable="publisher"/>
+            </if>
+          </choose>
+          <names variable="author">
+            <name and="text" name-as-sort-order="first" sort-separator=", "/>
+          </names>
+        </group>
+      </else-if>
+      <else-if type="entry-dictionary"/>
+      <else-if type="hearing">
+        <names variable="contributor">
+          <name and="text" name-as-sort-order="first" sort-separator=", "/>
+        </names>
+      </else-if>
+      <else-if type="software entry-encyclopedia" match="any">
+        <group delimiter=", ">
+          <names variable="author">
+            <name and="text" name-as-sort-order="first" sort-separator=", "/>
+          </names>
+          <choose>
+            <if type="software" variable="author medium" match="all"/>
+            <else>
+              <text variable="publisher"/>
+            </else>
+          </choose>
+        </group>
+      </else-if>
+      <else-if type="report">
+        <names variable="author">
+          <name and="text" name-as-sort-order="first" sort-separator=", "/>
+          <label form="short" prefix=" (" suffix=")"/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="publisher"/>
+          </substitute>
+        </names>
+      </else-if>
+      <else-if type="motion_picture broadcast" match="any"/>
+      <else>
+        <names variable="author">
+          <name and="text" name-as-sort-order="first" sort-separator=", "/>
+          <label form="short" prefix=" (" suffix=")"/>
+          <substitute>
+            <names variable="editor"/>
+            <names variable="translator"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <!-- ed X, tr Y after a title: rr 6.6.2, 6.7 -->
+  <macro name="editor-translator">
+    <names variable="editor translator" delimiter=", ">
+      <label form="verb-short" suffix=" "/>
+      <name and="text"/>
+    </names>
+  </macro>
+
+  <!-- ===== Pinpoints ===== -->
+  <macro name="pinpoint">
+    <choose>
+      <if locator="page line timestamp" match="any">
+        <text variable="locator"/>
+      </if>
+      <else-if locator="paragraph">
+        <choose>
+          <if type="bill dataset legislation map regulation standard treaty" match="any">
+            <group delimiter=" ">
+              <label variable="locator" form="short"/>
+              <text variable="locator"/>
+            </group>
+          </if>
+          <else>
+            <label variable="locator" form="symbol"/><text variable="locator"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if locator="sub-verbo">
+        <!-- dictionary definitions: r 7.6 -->
+        <text variable="locator" prefix="(def " suffix=")"/>
+      </else-if>
+      <else>
+        <group delimiter=" ">
+          <label variable="locator" form="short"/>
+          <text variable="locator"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ===== Chapter 2: cases (and chapters 10 to 12, 14 to 26 for foreign and international cases) ===== -->
+  <macro name="case-judge">
+    <names variable="author">
+      <name and="text" name-as-sort-order="all" sort-separator=" "/>
+    </names>
+  </macro>
+  <macro name="case-details">
+    <!-- rr 2.3.2, 2.3.3, 2.6.2, 2.7.1: status, court, division, number, judge, date -->
+    <group delimiter=", ">
+    <text variable="status"/>
+    <text variable="authority"/>
+    <text variable="division"/>
+    <text variable="number"/>
+    <text macro="case-judge"/>
+    <date variable="event-date" prefix="commenced "><date-part name="day" suffix=" "/><date-part name="month" suffix=" "/><date-part name="year"/></date>
+    <text macro="date-full"/>
+    </group>
+  </macro>
+  <macro name="case-title">
+    <group delimiter=", ">
+      <text variable="genre"/>
+      <text variable="part-title" quotes="true"/>
+      <!-- r 2.1.15: ticking Omit Author in Word drops the case name -->
+      <names variable="composer">
+        <name and="text"/>
+        <substitute>
+          <text macro="title"/>
+        </substitute>
+      </names>
+    </group>
+  </macro>
+  <macro name="case">
+    <choose>
+      <if variable="container-title jurisdiction" match="all">
+        <!-- r 25.1: United States, eg Bush v Gore, 531 US 98 (2000) -->
+        <group delimiter=", ">
+          <text macro="case-title"/>
+          <group delimiter=" ">
+            <text variable="volume"/>
+            <text variable="container-title"/>
+            <text macro="page-start"/>
+          </group>
+          <text macro="pinpoint"/>
+        </group>
+        <group delimiter=", " prefix=" (" suffix=")">
+          <text variable="authority"/>
+          <text macro="date-year"/>
+        </group>
+      </if>
+      <else-if variable="container-title">
+        <!-- r 2.2: reported -->
+        <group delimiter=" ">
+          <text macro="case-title"/>
+          <choose>
+            <if variable="number">
+              <choose>
+                <if variable="authority" match="none">
+                  <!-- r 14.2.3: Court of Justice case number -->
+                  <text variable="number" prefix="(" suffix=")"/>
+                </if>
+              </choose>
+            </if>
+          </choose>
+          <choose>
+            <if variable="volume">
+              <text macro="date-year" prefix="(" suffix=")"/>
+              <text variable="volume"/>
+            </if>
+            <else-if variable="number">
+              <text macro="date-year" prefix="[" suffix="]"/>
+            </else-if>
+            <else-if is-numeric="page">
+              <text macro="date-year" prefix="[" suffix="]"/>
+            </else-if>
+            <else-if variable="page">
+              <!-- r 2.2.4: a CCH reference such as ¶93-198 in place of a page -->
+              <text macro="date-year" prefix="(" suffix=")"/>
+            </else-if>
+            <else>
+              <text macro="date-year" prefix="[" suffix="]"/>
+            </else>
+          </choose>
+          <text variable="container-title"/>
+          <text macro="page-start"/>
+        </group>
+      </else-if>
+      <else-if variable="jurisdiction">
+        <!-- rr 16.2.3, 17.1, 18.1, 26.1.2: foreign decisions run on after the name -->
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <text macro="case-title"/>
+            <text macro="case-details"/>
+          </group>
+          <text variable="references"/>
+        </group>
+      </else-if>
+      <else-if is-numeric="number">
+        <choose>
+          <if variable="authority issued" match="all">
+            <!-- r 2.3.1: medium neutral -->
+            <group delimiter=" ">
+              <text macro="case-title"/>
+              <text macro="date-year" prefix="[" suffix="]"/>
+              <text variable="authority"/>
+              <text variable="number"/>
+              <text variable="division" prefix="(" suffix=")"/>
+            </group>
+          </if>
+          <else>
+            <text macro="case-unreported"/>
+          </else>
+        </choose>
+      </else-if>
+      <else>
+        <text macro="case-unreported"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="case-unreported">
+    <choose>
+      <if variable="title">
+        <group delimiter=" ">
+          <text macro="case-title"/>
+          <group delimiter=", " prefix="(" suffix=")">
+            <text macro="case-details"/>
+          </group>
+          <text variable="references"/>
+        </group>
+      </if>
+      <else>
+        <!-- no case name: rr 2.6.2, 17.1, 18.1 -->
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <text variable="genre"/>
+            <text macro="case-details"/>
+          </group>
+          <text variable="references"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="page-start">
+    <choose>
+      <if is-numeric="page">
+        <text variable="page-first"/>
+      </if>
+      <else>
+        <text variable="page"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ===== Chapter 3: Acts and Bills (and foreign legislation) ===== -->
+  <macro name="act-title">
+    <choose>
+      <if variable="original-title volume-title" match="any">
+        <text macro="title"/>
+      </if>
+      <else>
+        <group delimiter=" " font-style="italic">
+          <text variable="title"/>
+          <text macro="date-year"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="legislation">
+    <choose>
+      <if variable="volume jurisdiction" match="any">
+        <!-- rr 25.2, 25.3, 25.5: United States codes, session laws and regulations -->
+        <group delimiter=", ">
+          <text macro="title"/>
+          <text variable="number"/>
+          <choose>
+            <if variable="number">
+              <choose>
+                <if locator="page" match="none">
+                  <text macro="pinpoint-us"/>
+                </if>
+              </choose>
+            </if>
+          </choose>
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text variable="volume"/>
+              <text variable="container-title"/>
+              <text variable="page"/>
+              <choose>
+                <if variable="number page" match="none">
+                  <text macro="pinpoint-us"/>
+                </if>
+              </choose>
+            </group>
+            <choose>
+              <if variable="page">
+                <choose>
+                  <if locator="page">
+                    <text variable="locator"/>
+                  </if>
+                  <else-if variable="number" match="none">
+                    <text macro="pinpoint-us"/>
+                  </else-if>
+                </choose>
+              </if>
+            </choose>
+          </group>
+        </group>
+        <group delimiter=" " prefix=" (" suffix=")">
+          <text variable="publisher"/>
+          <text macro="date-full"/>
+        </group>
+      </if>
+      <else>
+        <text macro="act-title"/>
+        <choose>
+          <if variable="container-title">
+            <text variable="container-title" prefix=" (" suffix=")"/>
+            <text variable="number" prefix=" "/>
+          </if>
+          <else>
+            <!-- rr 15.2, 24.2: Factories Act 1961, 9 & 10 Eliz 2, c 34 -->
+            <text variable="number" prefix=", "/>
+          </else>
+        </choose>
+      </else>
+    </choose>
+  </macro>
+  <macro name="pinpoint-us">
+    <choose>
+      <if locator="section">
+        <group delimiter=" ">
+          <label variable="locator" form="symbol"/>
+          <text variable="locator"/>
+        </group>
+      </if>
+      <else>
+        <text macro="pinpoint"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="pinpoint-later">
+    <choose>
+      <if type="legislation">
+        <choose>
+          <if variable="volume jurisdiction" match="any"><text macro="pinpoint-us"/></if>
+          <else><text macro="pinpoint"/></else>
+        </choose>
+      </if>
+      <else><text macro="pinpoint"/></else>
+    </choose>
+  </macro>
+  <macro name="bill">
+    <choose>
+      <if variable="chapter-number">
+        <!-- r 25.6.2: United States Bills and resolutions -->
+        <group delimiter=", ">
+          <text macro="title"/>
+          <text variable="number"/>
+          <text variable="chapter-number"/>
+          <group delimiter=" ">
+            <text variable="volume"/>
+            <text variable="container-title"/>
+            <text variable="page"/>
+          </group>
+        </group>
+        <group delimiter=" " prefix=" (" suffix=")">
+          <text variable="publisher"/>
+          <text macro="date-full"/>
+        </group>
+      </if>
+      <else>
+        <group delimiter=" ">
+          <text macro="title"/>
+          <text macro="date-year"/>
+          <text variable="container-title" prefix="(" suffix=")"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="instrument-number">
+    <choose>
+      <if variable="publisher">
+        <text variable="publisher"/>
+      </if>
+      <else>
+        <text variable="number"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- r 3.4: delegated legislation, entered as a Map -->
+  <macro name="regulation">
+    <text macro="act-title"/>
+    <choose>
+      <if variable="publisher-place">
+        <text variable="publisher-place" prefix=" (" suffix=")"/>
+      </if>
+      <else>
+        <text variable="container-title" prefix=" (" suffix=")"/>
+      </else>
+    </choose>
+    <choose>
+      <if variable="publisher-place container-title" match="any">
+        <text macro="instrument-number" prefix=" "/>
+      </if>
+      <else>
+        <!-- r 15.4: Canadian regulations carry no jurisdiction -->
+        <text macro="instrument-number" prefix=", "/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ===== Chapter 8: treaties, entered as a Standard ===== -->
+  <macro name="treaty">
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text macro="title"/>
+        <text variable="authority"/>
+        <choose>
+          <if variable="issued">
+            <group delimiter=" ">
+              <choose>
+                <if variable="genre">
+                  <text variable="genre"/>
+                </if>
+                <else>
+                  <text value="opened for signature"/>
+                </else>
+              </choose>
+              <text macro="date-full"/>
+            </group>
+          </if>
+        </choose>
+        <text variable="number"/>
+      </group>
+      <text variable="status" prefix="(" suffix=")"/>
+      <!-- r 13.1.1: annex 1A ('Annexed Agreement') -->
+      <text variable="section"/>
+    </group>
+  </macro>
+
+  <!-- Technical standards such as ISO 45001: AGLC4 has no rule, so r 7.1.1 is followed -->
+  <macro name="technical-standard">
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text variable="authority"/>
+        <text macro="title"/>
+      </group>
+      <group delimiter=", " prefix="(" suffix=")">
+        <text variable="number"/>
+        <text macro="date-full"/>
+      </group>
+    </group>
+  </macro>
+
+  <!-- ===== Chapters 9 and 13: UN, WTO and GATT documents, entered as a Dataset ===== -->
+  <macro name="un-document">
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text macro="title"/>
+        <text variable="genre"/>
+        <text variable="number"/>
+      </group>
+      <group delimiter=", " prefix="(" suffix=")">
+        <text macro="date-full"/>
+        <text variable="version"/>
+      </group>
+      <text variable="medium" prefix="(" suffix=")"/>
+      <!-- r 13.2: GATT BISD 34S/136 -->
+      <text variable="container-title"/>
+    </group>
+  </macro>
+
+  <!-- ===== rr 7.5, 24.4: Hansard, evidence, submissions and convention debates, entered as a Hearing ===== -->
+  <macro name="hearing">
+    <choose>
+      <if variable="contributor">
+        <!-- r 7.5.2 -->
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text value="Submission"/>
+              <text variable="number" prefix="No "/>
+              <text variable="section" prefix="to "/>
+            </group>
+            <text variable="authority"/>
+            <text macro="title"/>
+          </group>
+          <text macro="date-full" prefix="(" suffix=")"/>
+        </group>
+      </if>
+      <else-if variable="section">
+        <!-- r 7.5.3 -->
+        <group delimiter=", ">
+          <text variable="section" prefix="Evidence to "/>
+          <text variable="authority"/>
+          <text variable="publisher-place"/>
+          <text macro="date-full"/>
+        </group>
+      </else-if>
+      <else-if variable="authority">
+        <!-- r 7.5.1 -->
+        <group delimiter=", ">
+          <text variable="publisher-place"/>
+          <text macro="title"/>
+          <text variable="authority"/>
+          <text macro="date-full"/>
+          <text variable="number"/>
+        </group>
+      </else-if>
+      <else>
+        <choose>
+          <if variable="number">
+            <!-- r 24.4.1: England, Cobbett's Parliamentary History of England, 1558, vol 1 -->
+            <group delimiter=", ">
+              <text variable="publisher-place"/>
+              <text macro="title"/>
+              <text macro="date-full"/>
+              <text variable="number"/>
+            </group>
+          </if>
+          <else>
+            <!-- r 7.5.4 -->
+            <group delimiter=", ">
+              <text macro="title"/>
+              <text variable="publisher-place"/>
+              <text macro="date-full"/>
+            </group>
+          </else>
+        </choose>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ===== rr 3.9.3, 7.8, 7.10: looseleafs and documents cited "at" a date, entered as Software ===== -->
+  <macro name="looseleaf">
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text macro="title"/>
+        <text variable="publisher-place"/>
+        <choose>
+          <if variable="volume">
+            <text variable="volume" prefix="vol "/>
+          </if>
+          <else>
+            <text variable="collection-title"/>
+          </else>
+        </choose>
+      </group>
+      <choose>
+        <if variable="version">
+          <text variable="version" prefix="(at " suffix=")"/>
+        </if>
+        <else-if variable="issued">
+          <text macro="date-full" prefix="(at " suffix=")"/>
+        </else-if>
+        <else>
+          <text macro="date-accessed" prefix="(online at " suffix=")"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+
+  <!-- ===== Gazettes, practice directions and other comma-list documents (rr 3.9.1, 3.9.4, 14.5) ===== -->
+  <macro name="manuscript">
+    <group delimiter=", ">
+      <choose>
+        <if variable="part-title">
+          <!-- r 3.9.1: 'Notice' in Jurisdiction, Gazette -->
+          <group delimiter=" in ">
+            <text variable="part-title" quotes="true"/>
+            <text variable="publisher-place"/>
+          </group>
+          <text macro="title"/>
+        </if>
+        <else>
+          <text macro="title"/>
+        </else>
+      </choose>
+      <text variable="genre"/>
+      <text variable="number"/>
+      <text variable="publisher"/>
+      <text macro="date-full"/>
+    </group>
+    <text variable="references" prefix=" "/>
+  </macro>
+
+  <!-- ===== Chapter 5: journal articles ===== -->
+  <macro name="journal-article">
+    <group delimiter=" ">
+      <text macro="title"/>
+      <text variable="part-number" prefix="(Pt " suffix=")"/>
+      <choose>
+        <if variable="volume">
+          <text macro="date-year" prefix="(" suffix=")"/>
+          <choose>
+            <if is-numeric="issue">
+              <group>
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+              </group>
+            </if>
+            <else>
+              <group delimiter=" ">
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+              </group>
+            </else>
+          </choose>
+        </if>
+        <else>
+          <text macro="date-year" prefix="[" suffix="]"/>
+          <text variable="issue" prefix="(" suffix=")"/>
+        </else>
+      </choose>
+      <text variable="container-title" font-style="italic"/>
+      <choose>
+        <if variable="status">
+          <text variable="status" prefix="(" suffix=")"/>
+        </if>
+        <else-if variable="section">
+          <!-- r 5.10: article number, eg 416:1–19 -->
+          <text variable="section"/>
+        </else-if>
+        <else>
+          <text macro="page-start"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+
+  <!-- ===== Chapter 6: books and chapters ===== -->
+  <macro name="imprint">
+    <group delimiter=", " prefix="(" suffix=")">
+      <text variable="medium"/>
+      <text variable="publisher"/>
+      <text macro="edition"/>
+      <choose>
+        <if variable="status">
+          <text variable="status"/>
+        </if>
+        <else>
+          <text macro="date-year"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="book">
+    <choose>
+      <if variable="publisher issued status" match="any">
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <text macro="title"/>
+            <text macro="editor-translator"/>
+          </group>
+          <text macro="imprint"/>
+          <text variable="volume" prefix="vol "/>
+        </group>
+      </if>
+      <else>
+        <!-- a looseleaf entered as a book: r 7.8 -->
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <text macro="title"/>
+            <text variable="volume" prefix="vol "/>
+          </group>
+          <choose>
+            <if variable="edition">
+              <text variable="edition" prefix="(at " suffix=")"/>
+            </if>
+            <else>
+              <text macro="date-accessed" prefix="(online at " suffix=")"/>
+            </else>
+          </choose>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="chapter">
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text macro="title"/>
+        <names variable="translator">
+          <label form="verb-short" suffix=" "/>
+          <name and="text"/>
+        </names>
+      </group>
+      <text value="in"/>
+      <group delimiter=", ">
+        <choose>
+          <if variable="container-author">
+            <names variable="container-author"><name and="text"/></names>
+            <text variable="container-title" font-style="italic"/>
+            <names variable="editor">
+              <label form="verb-short" suffix=" "/>
+              <name and="text"/>
+            </names>
+          </if>
+          <else>
+            <names variable="editor">
+              <name and="text"/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+            <text variable="container-title" font-style="italic"/>
+          </else>
+        </choose>
+      </group>
+      <text macro="imprint"/>
+      <group delimiter=", ">
+        <text variable="volume" prefix="vol "/>
+        <text macro="page-start"/>
+      </group>
+    </group>
+  </macro>
+
+  <!-- ===== Chapter 7: other secondary sources ===== -->
+  <macro name="parenthetical-source">
+    <!-- reports, working papers, theses, speeches, documents: rr 7.1 to 7.4 -->
+    <group delimiter=" ">
+      <text macro="title"/>
+      <group delimiter=", " prefix="(" suffix=")">
+        <choose>
+          <if type="report">
+            <text macro="genre-number"/>
+            <text macro="date-full"/>
+          </if>
+          <else-if type="thesis">
+            <text variable="genre"/>
+            <text variable="publisher"/>
+            <text macro="date-year"/>
+          </else-if>
+          <else-if type="speech">
+            <text variable="genre"/>
+            <text variable="event-title"/>
+            <text macro="date-full"/>
+          </else-if>
+          <else-if type="paper-conference">
+            <choose>
+              <if variable="genre">
+                <text variable="genre"/>
+              </if>
+              <else>
+                <text value="Conference Paper"/>
+              </else>
+            </choose>
+            <text variable="event-title"/>
+            <text macro="date-full"/>
+          </else-if>
+          <else>
+            <text macro="genre-number"/>
+            <text variable="publisher"/>
+            <text macro="date-full"/>
+          </else>
+        </choose>
+      </group>
+      <choose>
+        <if type="report">
+          <text variable="volume" prefix="vol "/>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="magazine">
+    <group delimiter=" ">
+      <text macro="title"/>
+      <text macro="date-full" prefix="(" suffix=")"/>
+      <text variable="container-title" font-style="italic"/>
+      <text macro="page-start"/>
+    </group>
+  </macro>
+  <macro name="newspaper">
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <choose>
+          <if variable="title">
+            <text macro="title"/>
+          </if>
+          <else>
+            <!-- r 7.11.4: Letter to the Editor -->
+            <text variable="genre"/>
+          </else>
+        </choose>
+        <text variable="section" font-style="italic"/>
+        <text variable="container-title" font-style="italic"/>
+      </group>
+      <group delimiter=", " prefix="(" suffix=")">
+        <choose>
+          <if variable="page">
+            <text variable="publisher-place"/>
+          </if>
+          <else-if variable="URL">
+            <text value="online"/>
+          </else-if>
+          <else>
+            <text variable="publisher-place"/>
+          </else>
+        </choose>
+        <text macro="date-full"/>
+      </group>
+      <text macro="page-start"/>
+    </group>
+  </macro>
+  <macro name="dictionary">
+    <!-- r 7.6 -->
+    <group delimiter=" ">
+      <text variable="container-title" font-style="italic"/>
+      <choose>
+        <if variable="edition issued" match="any">
+          <group delimiter=", " prefix="(" suffix=")">
+            <text macro="edition"/>
+            <text macro="date-year"/>
+          </group>
+        </if>
+        <else>
+          <text macro="date-accessed" prefix="(online at " suffix=")"/>
+        </else>
+      </choose>
+      <text macro="title"/>
+    </group>
+  </macro>
+  <macro name="encyclopedia">
+    <!-- r 7.7 -->
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text variable="container-title" font-style="italic"/>
+        <text variable="volume" prefix="vol "/>
+      </group>
+      <choose>
+        <if variable="issued">
+          <text macro="date-full" prefix="(at " suffix=")"/>
+        </if>
+        <else>
+          <text macro="date-accessed" prefix="(online at " suffix=")"/>
+        </else>
+      </choose>
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text variable="collection-number"/>
+          <text variable="collection-title"/>
+        </group>
+        <text macro="title"/>
+      </group>
+    </group>
+  </macro>
+  <macro name="patent">
+    <!-- r 7.9 -->
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <group delimiter=" No " font-style="italic">
+          <text variable="authority"/>
+          <text variable="number"/>
+        </group>
+        <date variable="submitted" prefix="filed on "><date-part name="day" suffix=" "/><date-part name="month" suffix=" "/><date-part name="year"/></date>
+      </group>
+      <choose>
+        <if variable="status">
+          <text variable="status" prefix="(" suffix=")"/>
+        </if>
+        <else>
+          <text macro="date-full" prefix="(Issued on " suffix=")"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="correspondence-parties">
+    <!-- r 7.12 -->
+    <group delimiter=" ">
+      <choose>
+        <if variable="genre">
+          <text variable="genre" text-case="capitalize-first"/>
+        </if>
+        <else>
+          <text value="Letter"/>
+        </else>
+      </choose>
+      <names variable="author" prefix="from "><name and="text"/></names>
+      <names variable="recipient" prefix="to "><name and="text"/></names>
+    </group>
+  </macro>
+  <macro name="correspondence">
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text macro="correspondence-parties"/>
+        <text macro="date-full"/>
+      </group>
+      <choose>
+        <if variable="URL" match="none">
+          <group delimiter=", " prefix="(" suffix=")">
+            <text variable="archive"/>
+            <text variable="archive_location"/>
+          </group>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="interview-with">
+    <group delimiter=" ">
+      <choose>
+        <if variable="genre">
+          <text variable="genre" text-case="capitalize-first"/>
+        </if>
+        <else>
+          <text value="Interview"/>
+        </else>
+      </choose>
+      <names variable="author" prefix="with "><name and="text"/></names>
+    </group>
+  </macro>
+  <macro name="interview">
+    <!-- r 7.13 -->
+    <group delimiter=" ">
+      <text macro="interview-with"/>
+      <group delimiter=", " prefix="(" suffix=")">
+        <names variable="interviewer"><name and="text"/></names>
+        <text variable="medium"/>
+        <text macro="date-full"/>
+      </group>
+    </group>
+  </macro>
+  <macro name="recording">
+    <!-- r 7.14: version details, studio or network, date -->
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text macro="title"/>
+        <choose>
+          <if variable="container-title">
+            <text variable="container-title" font-style="italic"/>
+          </if>
+          <else>
+            <text variable="collection-title" font-style="italic"/>
+          </else>
+        </choose>
+      </group>
+      <group delimiter=", " prefix="(" suffix=")">
+        <text variable="version"/>
+        <text variable="publisher"/>
+        <text macro="date-full"/>
+      </group>
+    </group>
+  </macro>
+  <macro name="web-page">
+    <!-- r 7.15 -->
+    <group delimiter=" ">
+      <group delimiter=", ">
+        <text macro="title"/>
+        <text variable="container-title" font-style="italic"/>
+      </group>
+      <choose>
+        <if variable="genre">
+          <group delimiter=", " prefix="(" suffix=")">
+            <text variable="genre"/>
+            <text macro="date-full"/>
+          </group>
+        </if>
+        <else-if type="post-weblog">
+          <group delimiter=", " prefix="(" suffix=")">
+            <text value="Blog Post"/>
+            <text macro="date-full"/>
+          </group>
+        </else-if>
+        <else-if variable="issued">
+          <group delimiter=", " prefix="(" suffix=")">
+            <text value="Web Page"/>
+            <text macro="date-full"/>
+          </group>
+        </else-if>
+        <else>
+          <text value="(Web Page)"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="social-media">
+    <!-- r 7.16: Username, 'Title' (Platform, Full Date, Time) -->
+    <group delimiter=" ">
+      <text macro="title"/>
+      <group delimiter=", " prefix="(" suffix=")">
+        <text variable="container-title"/>
+        <text macro="date-full"/>
+        <text variable="genre"/>
+      </group>
+    </group>
+  </macro>
+  <macro name="creative-work">
+    <!-- artworks and audio recordings: AGLC4 has no rule, so r 7.14 is followed -->
+    <group delimiter=" ">
+      <text macro="title"/>
+      <group delimiter=", " prefix="(" suffix=")">
+        <choose>
+          <if type="map">
+            <text variable="genre"/>
+          </if>
+        </choose>
+        <text variable="medium"/>
+        <text variable="scale"/>
+        <choose>
+          <if type="software">
+            <text variable="version"/>
+          </if>
+          <else>
+            <text variable="publisher"/>
+          </else>
+        </choose>
+        <text macro="date-year"/>
+      </group>
+    </group>
+  </macro>
+
+  <!-- ===== Which macro prints which type ===== -->
+  <macro name="source">
+    <choose>
+      <if type="legal_case"><text macro="case"/></if>
+      <else-if type="legislation"><text macro="legislation"/></else-if>
+      <else-if type="bill"><text macro="bill"/></else-if>
+      <else-if type="regulation"><text macro="regulation"/></else-if>
+      <else-if type="map">
+        <choose>
+          <if variable="author scale" match="any"><text macro="creative-work"/></if>
+          <else><text macro="regulation"/></else>
+        </choose>
+      </else-if>
+      <else-if type="treaty"><text macro="treaty"/></else-if>
+      <else-if type="standard">
+        <choose>
+          <if variable="status genre" match="any"><text macro="treaty"/></if>
+          <else-if variable="authority"><text macro="technical-standard"/></else-if>
+          <else><text macro="treaty"/></else>
+        </choose>
+      </else-if>
+      <else-if type="dataset">
+        <choose>
+          <if variable="genre number version container-title" match="any"><text macro="un-document"/></if>
+          <else><text macro="parenthetical-source"/></else>
+        </choose>
+      </else-if>
+      <else-if type="hearing"><text macro="hearing"/></else-if>
+      <else-if type="software">
+        <choose>
+          <if variable="medium genre" match="any"><text macro="creative-work"/></if>
+          <else><text macro="looseleaf"/></else>
+        </choose>
+      </else-if>
+      <else-if type="manuscript"><text macro="manuscript"/></else-if>
+      <else-if type="article-journal"><text macro="journal-article"/></else-if>
+      <else-if type="book"><text macro="book"/></else-if>
+      <else-if type="chapter"><text macro="chapter"/></else-if>
+      <else-if type="paper-conference">
+        <choose>
+          <if variable="container-title"><text macro="chapter"/></if>
+          <else><text macro="parenthetical-source"/></else>
+        </choose>
+      </else-if>
+      <else-if type="article-magazine"><text macro="magazine"/></else-if>
+      <else-if type="article-newspaper"><text macro="newspaper"/></else-if>
+      <else-if type="entry-dictionary"><text macro="dictionary"/></else-if>
+      <else-if type="entry-encyclopedia"><text macro="encyclopedia"/></else-if>
+      <else-if type="patent"><text macro="patent"/></else-if>
+      <else-if type="personal_communication"><text macro="correspondence"/></else-if>
+      <else-if type="interview"><text macro="interview"/></else-if>
+      <else-if type="motion_picture broadcast" match="any"><text macro="recording"/></else-if>
+      <else-if type="webpage post-weblog" match="any"><text macro="web-page"/></else-if>
+      <else-if type="post"><text macro="social-media"/></else-if>
+      <else-if type="graphic song" match="any"><text macro="creative-work"/></else-if>
+      <else><text macro="parenthetical-source"/></else>
+    </choose>
+  </macro>
+
+  <!-- ===== The pinpoint in a first citation: a comma or a space before it, by source ===== -->
+  <macro name="pinpoint-first">
+    <choose>
+      <if type="legal_case">
+        <choose>
+          <if variable="container-title jurisdiction" match="all"/>
+          <else-if variable="jurisdiction"><text macro="pinpoint" prefix=", "/></else-if>
+          <else-if variable="container-title page" match="all"><text macro="pinpoint" prefix=", "/></else-if>
+          <else-if variable="container-title volume" match="all"><text macro="pinpoint" prefix=" "/></else-if>
+          <else-if variable="container-title"><text macro="pinpoint" prefix=", "/></else-if>
+          <else-if is-numeric="number">
+            <choose>
+              <if variable="authority issued" match="all"><text macro="pinpoint" prefix=", "/></if>
+              <else-if variable="references"><text macro="pinpoint" prefix=", "/></else-if>
+              <else><text macro="pinpoint" prefix=" "/></else>
+            </choose>
+          </else-if>
+          <else-if variable="references"><text macro="pinpoint" prefix=", "/></else-if>
+          <else-if variable="title"><text macro="pinpoint" prefix=" "/></else-if>
+          <else><text macro="pinpoint" prefix=", "/></else>
+        </choose>
+      </if>
+      <else-if type="legislation">
+        <choose>
+          <if variable="volume jurisdiction" match="any"/>
+          <else-if variable="number"><text macro="pinpoint" prefix=", "/></else-if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else-if type="map regulation" match="any">
+        <choose>
+          <if variable="publisher number" match="any"><text macro="pinpoint" prefix=", "/></if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else-if type="standard treaty" match="any">
+        <choose>
+          <if variable="status"><text macro="pinpoint" prefix=" "/></if>
+          <else-if variable="genre"><text macro="pinpoint" prefix=", "/></else-if>
+          <else-if type="standard" variable="authority" match="all"><text macro="pinpoint" prefix=" "/></else-if>
+          <else-if variable="issued number" match="any"><text macro="pinpoint" prefix=", "/></else-if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else-if type="dataset">
+        <choose>
+          <if variable="container-title">
+            <choose>
+              <if locator="page"><text macro="pinpoint" prefix=", "/></if>
+              <else><text macro="pinpoint" prefix=" "/></else>
+            </choose>
+          </if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else-if type="hearing">
+        <choose>
+          <if variable="contributor"><text macro="pinpoint" prefix=" "/></if>
+          <else><text macro="pinpoint" prefix=", "/></else>
+        </choose>
+      </else-if>
+      <else-if type="manuscript">
+        <choose>
+          <if variable="issued publisher references" match="any"><text macro="pinpoint" prefix=", "/></if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else-if type="article-journal article-magazine article-newspaper chapter" match="any">
+        <choose>
+          <if variable="page"><text macro="pinpoint" prefix=", "/></if>
+          <else-if type="article-journal" variable="section" match="all"><text macro="pinpoint" prefix=", "/></else-if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else-if type="paper-conference">
+        <choose>
+          <if variable="container-title page" match="all"><text macro="pinpoint" prefix=", "/></if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else-if type="book">
+        <choose>
+          <if variable="volume">
+            <choose>
+              <if variable="publisher issued status" match="any"><text macro="pinpoint" prefix=", "/></if>
+              <else><text macro="pinpoint" prefix=" "/></else>
+            </choose>
+          </if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else-if type="personal_communication"><text macro="pinpoint" prefix=", "/></else-if>
+      <else-if type="report">
+        <choose>
+          <if variable="volume"><text macro="pinpoint" prefix=", "/></if>
+          <else><text macro="pinpoint" prefix=" "/></else>
+        </choose>
+      </else-if>
+      <else><text macro="pinpoint" prefix=" "/></else>
+    </choose>
+  </macro>
+
+  <!-- ===== After the pinpoint ===== -->
+  <macro name="history">
+    <!-- rr 2.5, 3.8, 14.2.2: affd, revd, as amended by -->
+    <choose>
+      <if type="legal_case">
+        <choose>
+          <if variable="container-title">
+            <text variable="references" prefix=", "/>
+          </if>
+          <else-if variable="jurisdiction"/>
+          <else-if is-numeric="number">
+            <choose>
+              <if variable="authority issued" match="all">
+                <text variable="references" prefix=", "/>
+              </if>
+            </choose>
+          </else-if>
+        </choose>
+      </if>
+      <else-if type="map regulation" match="any">
+        <!-- r 15.4.1: year of a consolidation, after the pinpoint -->
+        <date variable="original-date" prefix=" (" suffix=")"><date-part name="year"/></date>
+        <text variable="references" prefix=", "/>
+      </else-if>
+      <else-if type="bill dataset legislation standard treaty" match="any">
+        <text variable="references" prefix=", "/>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="case-court">
+    <!-- r 2.2.6: the court of a reported case, only when asked for -->
+    <choose>
+      <if type="legal_case">
+        <choose>
+          <if variable="container-title">
+            <text variable="division" prefix=" (" suffix=")"/>
+          </if>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+  <macro name="translation-of">
+    <!-- r 6.7: [trans of: Original (1943)] -->
+    <choose>
+      <if variable="original-title original-date" match="all">
+        <group delimiter=" " prefix=" [trans of: " suffix="]">
+          <text variable="original-title" font-style="italic"/>
+          <date variable="original-date" prefix="(" suffix=")"><date-part name="year"/></date>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <macro name="url">
+    <!-- rr 4.4, 4.5 -->
+    <choose>
+      <if type="bill entry-dictionary entry-encyclopedia hearing legal_case legislation map regulation" match="none">
+        <group delimiter=", " prefix=" ">
+          <text variable="URL" prefix="&lt;" suffix="&gt;"/>
+          <choose>
+            <if variable="URL">
+              <text variable="archive" prefix="archived at &lt;" suffix="&gt;"/>
+            </if>
+          </choose>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- ===== Later citations: rr 1.4.1, 1.4.4, 4.3 ===== -->
+  <macro name="lead-short">
+    <choose>
+      <if type="hearing">
+        <names variable="contributor"><name and="text" form="short"/></names>
+      </if>
+      <else-if type="report">
+        <names variable="author">
+          <name and="text" form="short"/>
+          <label form="short" prefix=" (" suffix=")"/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="publisher"/>
+            <text macro="short-title"/>
+          </substitute>
+        </names>
+      </else-if>
+      <else-if type="broadcast motion_picture" match="any">
+        <text macro="short-title"/>
+      </else-if>
+      <else>
+        <names variable="author">
+          <name and="text" form="short"/>
+          <label form="short" prefix=" (" suffix=")"/>
+          <substitute>
+            <names variable="editor"/>
+            <names variable="translator"/>
+            <text macro="short-title"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <macro name="hearing-short">
+    <group delimiter=", ">
+      <text variable="publisher-place"/>
+      <text macro="title"/>
+      <text variable="authority"/>
+      <text macro="date-full"/>
+    </group>
+  </macro>
+  <macro name="case-court-number">
+    <group delimiter=", ">
+      <text variable="authority"/>
+      <text variable="number"/>
+    </group>
+  </macro>
+  <macro name="later-reference">
+    <choose>
+      <if type="legal_case">
+        <choose>
+          <if variable="title-short">
+            <text macro="short-title"/>
+          </if>
+          <else-if variable="part-title">
+            <!-- r 10.5: 'Memorial of Nicaragua' (n 38) 17 -->
+            <text variable="part-title" quotes="true"/>
+          </else-if>
+          <else-if variable="title">
+            <text macro="title"/>
+          </else-if>
+          <else-if variable="container-title">
+            <text macro="case"/>
+          </else-if>
+          <else-if variable="jurisdiction">
+            <text macro="case-court-number"/>
+          </else-if>
+          <else-if is-numeric="number">
+            <text macro="case"/>
+          </else-if>
+          <else>
+            <text macro="case-court-number"/>
+          </else>
+        </choose>
+      </if>
+      <else-if type="legislation">
+        <choose>
+          <if variable="title-short">
+            <text macro="short-title"/>
+          </if>
+          <else-if variable="volume jurisdiction" match="any">
+            <choose>
+              <if variable="title"><text macro="title"/></if>
+              <else>
+                <group delimiter=" ">
+                  <text variable="volume"/>
+                  <text variable="container-title"/>
+                </group>
+              </else>
+            </choose>
+          </else-if>
+          <else>
+            <text macro="act-title"/>
+            <text variable="container-title" prefix=" (" suffix=")"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="map regulation" match="any">
+        <choose>
+          <if variable="author">
+            <text macro="later-author-title"/>
+          </if>
+          <else-if variable="title-short">
+            <text macro="short-title"/>
+          </else-if>
+          <else>
+            <text macro="act-title"/>
+            <text variable="publisher-place" prefix=" (" suffix=")"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="bill">
+        <choose>
+          <if variable="title-short">
+            <text macro="short-title"/>
+          </if>
+          <else-if variable="chapter-number">
+            <!-- r 25.6.2: a United States bill has no year in its title -->
+            <choose>
+              <if variable="title"><text macro="title"/></if>
+              <else><text variable="number"/></else>
+            </choose>
+          </else-if>
+          <else>
+            <group delimiter=" ">
+              <text macro="title"/>
+              <text macro="date-year"/>
+              <text variable="container-title" prefix="(" suffix=")"/>
+            </group>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="dataset">
+        <choose>
+          <if variable="genre number version container-title" match="any">
+        <!-- rr 9.5, 13.4: the document number is repeated -->
+        <group delimiter=", ">
+          <text variable="publisher"/>
+          <choose>
+            <if variable="title title-short" match="any">
+              <text macro="short-title"/>
+            </if>
+            <else>
+              <text variable="genre"/>
+            </else>
+          </choose>
+          <text variable="number"/>
+        </group>
+          </if>
+          <else>
+            <text macro="later-author-title"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="standard treaty" match="any">
+        <text macro="short-title"/>
+      </else-if>
+      <else-if type="patent">
+        <choose>
+          <if variable="title-short">
+            <text macro="short-title"/>
+          </if>
+          <else>
+            <group delimiter=" No " font-style="italic">
+              <text variable="authority"/>
+              <text variable="number"/>
+            </group>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="entry-dictionary">
+        <group delimiter=" ">
+          <text variable="container-title" font-style="italic"/>
+          <text macro="title"/>
+        </group>
+      </else-if>
+      <else-if type="entry-encyclopedia">
+        <choose>
+          <if variable="title-short">
+            <text macro="short-title"/>
+          </if>
+          <else>
+            <group delimiter=", ">
+              <text variable="container-title" font-style="italic"/>
+              <text macro="title"/>
+            </group>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="hearing">
+        <choose>
+          <if variable="title-short">
+            <text macro="short-title"/>
+          </if>
+          <else-if variable="contributor">
+            <text macro="later-author-title"/>
+          </else-if>
+          <else-if variable="title">
+            <text macro="hearing-short"/>
+          </else-if>
+          <else>
+            <text macro="hearing"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="interview">
+        <text macro="interview-with"/>
+      </else-if>
+      <else-if type="personal_communication">
+        <text macro="correspondence-parties"/>
+      </else-if>
+      <else>
+        <choose>
+          <if variable="title-short">
+            <choose>
+              <if type="manuscript report software" match="any">
+                <!-- r 4.3: bodies are cited by the short title -->
+                <text macro="short-title"/>
+              </if>
+              <else>
+                <text macro="later-author-title"/>
+              </else>
+            </choose>
+          </if>
+          <else>
+            <text macro="later-author-title"/>
+          </else>
+        </choose>
+      </else>
+    </choose>
+  </macro>
+  <macro name="later-author-title">
+    <group delimiter=", ">
+      <text macro="lead-short"/>
+      <choose>
+        <if disambiguate="true">
+          <text macro="short-title"/>
+        </if>
+      </choose>
+    </group>
+  </macro>
+
+  <!-- An untitled post runs on after the username: rr 4.5, 7.16 -->
+  <macro name="citation-body">
+    <choose>
+      <if type="post post-weblog" match="any">
+        <choose>
+          <if variable="title">
+            <group delimiter=", "><text macro="lead"/><text macro="source"/></group>
+          </if>
+          <else>
+            <group delimiter=" "><text macro="lead"/><text macro="source"/></group>
+          </else>
+        </choose>
+      </if>
+      <else>
+        <group delimiter=", "><text macro="lead"/><text macro="source"/></group>
+      </else>
+    </choose>
+  </macro>
+  <!-- An untitled post runs on after the username: rr 4.5, 7.16 -->
+  <macro name="bibliography-body">
+    <choose>
+      <if type="post post-weblog" match="any">
+        <choose>
+          <if variable="title">
+            <group delimiter=", "><text macro="lead-bibliography"/><text macro="source"/></group>
+          </if>
+          <else>
+            <group delimiter=" "><text macro="lead-bibliography"/><text macro="source"/></group>
+          </else>
+        </choose>
+      </if>
+      <else>
+        <group delimiter=", "><text macro="lead-bibliography"/><text macro="source"/></group>
+      </else>
+    </choose>
+  </macro>
+
+  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-givenname="true" givenname-disambiguation-rule="all-names">
+    <layout suffix="." delimiter="; ">
+      <choose>
+        <if position="ibid-with-locator">
+          <!-- r 1.4.3 -->
+          <group delimiter=" ">
+            <text term="ibid" strip-periods="true"/>
+            <text macro="pinpoint-later"/>
+          </group>
+        </if>
+        <else-if position="ibid">
+          <text term="ibid" strip-periods="true"/>
+        </else-if>
+        <else-if position="subsequent">
+          <group delimiter=" ">
+            <text macro="later-reference"/>
+            <text variable="first-reference-note-number" prefix="(n " suffix=")"/>
+            <text macro="pinpoint-later"/>
+          </group>
+        </else-if>
+        <else>
+          <text macro="citation-body"/>
+          <text macro="pinpoint-first"/>
+          <text macro="case-court"/>
+          <text macro="history"/>
+          <text macro="translation-of"/>
+          <text macro="url"/>
+          <text macro="short-title-flag" prefix=" "/>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+
+  <!-- ===== r 1.13. Groups A to D follow the sort order. The headings are typed in Word ===== -->
+  <macro name="bibliography-group">
+    <choose>
+      <if type="legal_case"><text value="2"/></if>
+      <else-if type="bill legislation regulation" match="any"><text value="3"/></else-if>
+      <else-if type="map">
+        <choose>
+          <if variable="author scale" match="any"><text value="5"/></if>
+          <else><text value="3"/></else>
+        </choose>
+      </else-if>
+      <else-if type="treaty"><text value="4"/></else-if>
+      <else-if type="standard">
+        <choose>
+          <if variable="status genre" match="any"><text value="4"/></if>
+          <else-if variable="authority"><text value="5"/></else-if>
+          <else><text value="4"/></else>
+        </choose>
+      </else-if>
+      <else-if type="article article-journal book chapter paper-conference report thesis" match="any"><text value="1"/></else-if>
+      <else><text value="5"/></else>
+    </choose>
+  </macro>
+  <!-- A zero sorts ahead of letters, so Ramsay, Ian and Sim comes before Ramsay, Ian M: r 1.13 -->
+  <macro name="bibliography-sort-name">
+    <choose>
+      <if type="bill legal_case legislation regulation treaty" match="any">
+        <text variable="title"/>
+      </if>
+      <else-if type="map">
+        <names variable="author">
+          <name delimiter=" 0 " name-as-sort-order="all" sort-separator=" "/>
+          <substitute>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </else-if>
+      <else-if type="standard">
+        <choose>
+          <if variable="status genre" match="any">
+            <text variable="title"/>
+          </if>
+          <else>
+            <text variable="authority"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="dataset report" match="any">
+        <names variable="author">
+          <name delimiter=" 0 " name-as-sort-order="all" sort-separator=" "/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="publisher"/>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </else-if>
+      <else-if type="hearing">
+        <names variable="contributor">
+          <name delimiter=" 0 " name-as-sort-order="all" sort-separator=" "/>
+          <substitute>
+            <text macro="hearing"/>
+          </substitute>
+        </names>
+      </else-if>
+      <else-if type="broadcast motion_picture" match="any">
+        <text variable="title"/>
+      </else-if>
+      <else-if type="entry-dictionary">
+        <text variable="container-title"/>
+      </else-if>
+      <else-if type="entry-encyclopedia software" match="any">
+        <names variable="author">
+          <name delimiter=" 0 " name-as-sort-order="all" sort-separator=" "/>
+          <substitute>
+            <text variable="publisher"/>
+            <text variable="container-title"/>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </else-if>
+      <else-if type="personal_communication">
+        <text macro="correspondence"/>
+      </else-if>
+      <else-if type="interview">
+        <text macro="interview"/>
+      </else-if>
+      <else>
+        <names variable="author">
+          <name delimiter=" 0 " name-as-sort-order="all" sort-separator=" "/>
+          <substitute>
+            <names variable="editor"/>
+            <names variable="translator"/>
+            <text variable="title"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <bibliography et-al-min="4" et-al-use-first="1">
+    <sort>
+      <key macro="bibliography-group"/>
+      <key macro="bibliography-sort-name"/>
+      <key variable="title"/>
+      <key variable="issued"/>
+    </sort>
+    <layout>
+      <text macro="bibliography-body"/>
+      <text macro="case-court"/>
+      <text macro="history"/>
+      <text macro="translation-of"/>
+      <text macro="url"/>
+    </layout>
+  </bibliography>
+</style>

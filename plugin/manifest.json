@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "AGLC4 spans",
+  "version": "1.4",
+  "description": "For the AGLC4 Complete style. Shortens pinpoint spans, puts a judge typed in Suffix before the short title, and sorts the bibliography and adds its headings (AGLC4 rr 1.1.7, 1.10.1, 1.13, 1.4.4).",
+  "author": "Trent Morrison-Francis",
+  "applications": {
+    "zotero": {
+      "id": "aglc4-spans@local.styles",
+      "update_url": "https://raw.githubusercontent.com/tbourne899/zotero-aglc4-complete/main/updates.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "10.*"
+    }
+  },
+  "homepage_url": "https://github.com/tbourne899/zotero-aglc4-complete"
+}

@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "aglc4-spans@local.styles": {
+      "updates": [
+        {
+          "version": "1.4",
+          "update_link": "https://github.com/tbourne899/zotero-aglc4-complete/releases/download/v1.4/aglc4-spans.xpi",
+          "update_hash": "sha256:0764e6aa33895e63e502b039083270c0b47fb8cb6960b0e538cc48ac7523113a",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0",
+              "strict_max_version": "10.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
